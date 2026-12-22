@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these details."
+type: software
+title: "pahdb-bootstrap: Bootstrap ranges for PAH charge and size fractions"
+version: 0.1.0
+authors:
+  - given-names: Atul Kumar
+    family-names: Singh
+    affiliation: Deen Dayal Upadhayaya Gorakhpur University
+    orcid: https://orcid.org/0000-0003-2196-5752
+abstract: "Fits PAH emission spectra with the template matrix of pyPAHdb and bootstraps the result to give ranges for the charge and size fractions. An independent script, not part of the PAHdb project."
+keywords:
+  - astronomy
+  - JWST
+  - PAH
+  - PAHdb
+  - bootstrap
+  - infrared spectroscopy
+license: MIT
+repository-code: https://github.com/atul10j/pahdb-bootstrap
+url: https://pypi.org/project/pahdb-bootstrap/
