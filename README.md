@@ -8,14 +8,14 @@ fractions of neutral and ionised, small and large PAHs. This script does the sam
 plus its residuals, multiplied by random normal numbers, is fitted again many times. The spread of the results shows how
 well the spectrum constrains each fraction.
 
-![Fit of a synthetic mixture](example.png)
+![Fit of a synthetic mixture](https://raw.githubusercontent.com/atul10j/pahdb-bootstrap/main/example.png)
 
 ## Install
 
 Python 3.9 or later:
 
 ```
-pip install -r requirements.txt
+pip install pahdb-bootstrap
 ```
 
 The template matrix is not included. Install pyPAHdb and run it once; it downloads a file `precomputed_v*.pkl` into its
@@ -24,14 +24,14 @@ The template matrix is not included. Install pyPAHdb and run it once; it downloa
 ## Use
 
 ```
-python pahdb_bootstrap.py matrix path/to/pypahdb/resources/precomputed_v4.00-alpha.pkl --out matrix.npz
-python pahdb_bootstrap.py fit pah_spectrum.dat --matrix matrix.npz --z 0.005 --draws 100 --jobs 4 --out results
+pahdb-bootstrap matrix path/to/pypahdb/resources/precomputed_v4.00-alpha.pkl --out matrix.npz
+pahdb-bootstrap fit pah_spectrum.dat --matrix matrix.npz --z 0.005 --draws 100 --jobs 4 --out results
 ```
 
 The input has two columns: observed wavelength (µm) and flux density in any unit linear in F_ν. Subtract the
 continuum and the emission lines first, and correct for extinction if it matters.
 
-`python example.py` runs both steps with a small made-up matrix, so it needs no PAHdb data.
+In a copy of this repository, `python example.py` runs both steps with a small made-up matrix, so it needs no PAHdb data.
 
 ## Notes
 
@@ -50,10 +50,16 @@ Please cite pyPAHdb and the database when you use this script:
 ## Tests
 
 ```
-pip install pytest
+git clone https://github.com/atul10j/pahdb-bootstrap.git
+cd pahdb-bootstrap
+pip install -e ".[test]"
 pytest
 ```
 
 ## Author
 
 Atul Kumar Singh. This is an independent script, not part of the PAHdb project.
+
+## License
+
+MIT, see `LICENSE`.
